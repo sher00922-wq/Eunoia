@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Team | Eunoia Praxis/FTC</title>
+<meta name="description" content="Meet the Eunoia Praxis/FTC team and learn about their roles, backgrounds, and experience.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root{
+  --ink:#181d26;
+  --text:#333840;
+  --muted:#5f6b5a;
+  --line:#e7ebe3;
+  --green:#7b9461;
+  --green-soft:#a8ba92;
+  --bg:#ffffff;
+  --bg-soft:#f8faf6;
+  --font-serif:'DM Serif Display', Georgia, serif;
+  --font-sans:'Inter', -apple-system, sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+}
+
+html, body{
+  font-family:var(--font-sans);
+  background:#ffffff;
+  color:var(--text);
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+  -webkit-font-smoothing:antialiased;
+}
+
+.container{
+  width:100%;
+  max-width:1280px;
+  margin:auto;
+  padding:0 40px;
+}
+
+section{ padding:110px 20px; }
+
+@media(max-width:768px){
+  .container{ padding:0 22px; }
+  section{ padding:88px 20px 80px; }
+}
+
+/* =========================================
+NAVBAR (canonical)
+========================================= */
+.ep-navbar{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:9999;
+  padding:12px 24px;
+  backdrop-filter:blur(24px) saturate(140%);
+  -webkit-backdrop-filter:blur(24px) saturate(140%);
+  background:rgba(255,255,255,0.92);
+  border-bottom:1px solid rgba(214,220,208,0.4);
+  transition:all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ep-nav-inner{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.ep-logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+}
+.ep-logo img{ width:40px; height:40px; object-fit:contain; }
+.ep-logo-title{
+  font-family:var(--font-serif);
+  font-size:16px;
+  font-weight:400;
+  font-style:italic;
+  color:#181d26;
+}
+.ep-nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+.ep-nav-links a{
+  position:relative;
+  text-decoration:none;
+  color:#3a3f36;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:0.2px;
+  transition:color 0.3s ease;
+  padding:4px 0;
+}
+.ep-nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0; bottom:-2px;
+  width:0%; height:1.5px;
+  background:var(--green);
+  border-radius:1px;
+  transition:width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ep-nav-links a:hover::after{ width:100%; }
+.ep-nav-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:36px;
+  padding:0 16px;
+  border-radius:10px;
+  text-decoration:none;
+  background:#181d26;
+  color:white;
+  font-size:11px;
+  font-weight:500;
+  transition:all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border:none;
+}
+.ep-nav-button:hover{ background:var(--green); color:#181d26; }
+.ep-mobile-btn{
+  display:none;
+  flex-direction:column;
+  gap:4px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  padding:6px;
+  z-index:10000;
+}
+.ep-mobile-btn span{
+  width:22px; height:2px;
+  background:#181d26;
+  display:block;
+  transition:all 0.3s ease;
+  border-radius:1px;
+}
+.ep-mobile-btn.active span:nth-child(1){ transform:rotate(45deg) translate(4px, 4px); }
+.ep-mobile-btn.active span:nth-child(2){ opacity:0; }
+.ep-mobile-btn.active span:nth-child(3){ transform:rotate(-45deg) translate(4px, -4px); }
+.ep-mobile-menu{
+  position:fixed;
+  top:0; left:0; right:0; bottom:0;
+  background:rgba(255,255,255,0.98);
+  backdrop-filter:blur(30px);
+  z-index:9990;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:28px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.4s ease;
+}
+.ep-mobile-menu.active{ opacity:1; pointer-events:all; }
+.ep-mobile-menu a{
+  font-family:var(--font-serif);
+  font-size:20px;
+  color:#181d26;
+  text-decoration:none;
+}
+
+@media(max-width:1024px){
+  .ep-nav-links{ display:none; }
+  .ep-mobile-btn{ display:flex; }
+}
+@media(max-width:768px){
+  .ep-navbar{ padding:10px 16px; }
+}
+
+.ep-mobile-menu:not(.active) { visibility: hidden; }
+.ep-mobile-menu { overflow-y: auto; padding: 90px 16px 24px; gap: 16px; justify-content: safe center; }
+.ep-nav-links [aria-current="page"]::after { width: 100%; }
+.team-intro { background: var(--bg-soft); border-bottom: 1px solid var(--line); padding: 128px 0 52px; }
+.team-inner { width: min(100% - 48px, 70rem); margin-inline: auto; }
+.team-intro h1 { font: 400 clamp(2.75rem, 6vw, 4.75rem)/1.08 var(--font-serif); color: var(--ink); }
+.team-intro p { margin-top: 12px; color: var(--muted); }
+.team-list { padding-block: 16px 52px; }
+.team-profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(20px, 5vw, 64px); padding-block: 36px; border-bottom: 1px solid var(--line); }
+.team-profile h2 { font: 400 clamp(1.55rem, 3vw, 2.2rem)/1.15 var(--font-serif); color: var(--ink); }
+.team-role { margin-top: 10px; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+.team-bio { max-width: 70ch; font-size: 1rem; line-height: 1.75; }
+.team-bio p + p { margin-top: 12px; }
+@media (max-width: 700px) {
+  .team-profile { grid-template-columns: 1fr; padding-block: 28px; }
+}
+</style>
+</head>
+<body>
+<nav class="ep-navbar" id="navbar">
+  <div class="ep-nav-inner">
+    <a href="index.html" class="ep-logo">
+      <img src="assets/eunoia-ftc-combined-logo.png" alt="Eunoia Praxis and Functional Treatment Centres">
+      <div class="ep-logo-title">Eunoia Praxis</div>
+    </a>
+    <div class="ep-nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="assessments.html">Assessments</a>
+      <a href="treatment.html">Treatment</a>
+      <a href="sleep-health.html">Sleep Health</a>
+      <a href="therapy-room.html">Room Rental</a>
+      <a href="team.html" aria-current="page">Our Team</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a href="contact.html#contactForm" target="_self" class="ep-nav-button">Book Consultation</a>
+      <button class="ep-mobile-btn" id="mobileBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="ep-mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="assessments.html">Assessments</a>
+  <a href="treatment.html">Treatment</a>
+  <a href="sleep-health.html">Sleep Health</a>
+      <a href="therapy-room.html">Room Rental</a>
+  <a href="team.html" aria-current="page">Our Team</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+
+<main>
+  <section class="team-intro">
+    <div class="team-inner">
+      <h1>Our Team</h1>
+      <p>Eunoia Praxis/FTC</p>
+    </div>
+  </section>
+  <div class="team-inner team-list">
+    <article class="team-profile">
+      <header>
+        <h2>Kathy Cuzzopoli</h2>
+        <p class="team-role">Leadership<br>Business Operations</p>
+      </header>
+      <div class="team-bio">
+        <p>Kathy Cuzzopoli leads Eunoia Praxis/FTC, supporting the organization’s strategic direction, business operations, and growth. Her role focuses on aligning organizational priorities, strengthening partnerships, and supporting the delivery of independent medical assessments and multidisciplinary rehabilitation services.</p>
+      </div>
+    </article>
+    <article class="team-profile">
+      <header>
+        <h2>Ayla Rodrigues</h2>
+        <p class="team-role">Leadership Team<br>Business Operations</p>
+      </header>
+      <div class="team-bio">
+        <p>Ayla is a valued member of the leadership team at Eunoia Praxis/FTC, bringing over 20 years of experience in the Independent Medical Examination (IME) industry. She offers extensive expertise in business operations, strategic planning, and the Canadian regulatory landscape.</p>
+        <p>Throughout her career, Ayla has led workforce optimization initiatives, organizational process improvements, technology implementations, and accreditation programs. She is committed to operational excellence, mentoring high-performing teams, and fostering collaboration, accountability, and continuous improvement.</p>
+      </div>
+    </article>
+    <article class="team-profile">
+      <header>
+        <h2>Sam Russell</h2>
+        <p class="team-role">Business Development Associate<br>Intake Coordinator</p>
+      </header>
+      <div class="team-bio">
+        <p>Samantha brings over five years of experience in the Independent Medical Examination (IME) industry, with expertise in intake coordination, healthcare administration, and client relationship management. Her strong understanding of IME processes and referral coordination helps ensure efficient service delivery and a positive experience for clients and referral partners.</p>
+        <p>At Eunoia Praxis/FTC, Samantha plays a key role in overseeing business development, strengthening strategic partnerships, and supporting organizational growth. Known for her personable approach, attention to detail, and commitment to service excellence, she is passionate about building meaningful professional relationships and delivering solutions tailored to client needs.</p>
+        <p>As a key point of contact for law firms and legal professionals, Samantha welcomes inquiries regarding independent medical assessments, referral processes, and partnership opportunities. She is dedicated to understanding each firm's unique needs and exploring how Eunoia Praxis/FTC can best support their teams and clients.</p>
+      </div>
+    </article>
+    <article class="team-profile">
+      <header>
+        <h2>Sher Bano Khan</h2>
+        <p class="team-role">Business Development Associate<br>Marketing Lead</p>
+      </header>
+      <div class="team-bio">
+        <p>Sher brings a multidisciplinary background in healthcare, research, strategic communications, and marketing. At Eunoia Praxis/FTC, she has supported marketing and communications initiatives, including brand development, digital marketing, content strategy, and strengthening the organization's market presence.</p>
+        <p>Having recently transitioned into her role as Business Development Associate, Sher supports strategic planning, business growth, stakeholder engagement, and partnership development. She works to identify new business opportunities, strengthen professional relationships, and expand the organization's network of clients and referral partners.</p>
+        <p>Combining her healthcare knowledge with her experience in research, marketing, and strategic planning, Sher is passionate about driving organizational growth, fostering meaningful partnerships, and increasing awareness of independent medical assessment and multidisciplinary rehabilitation services.</p>
+      </div>
+    </article>
+    <article class="team-profile">
+      <header>
+        <h2>Mayra Carlos Lazo, M.D., RP, M.Ed., MACP</h2>
+        <p class="team-role">Registered Psychotherapist<br>Internationally Trained Psychiatrist and Sleep Medicine Specialist</p>
+      </header>
+      <div class="team-bio">
+        <p>Mayra Carlos Lazo is an internationally trained psychiatrist, Registered Psychotherapist, and sleep medicine specialist with extensive clinical, academic, and research experience. She completed her medical and psychiatry degrees at the National Autonomous University of Mexico, followed by fellowship training in Sleep Disorders. She is board-certified in Psychiatry and Sleep Medicine in Mexico and holds a Master of Education in Developmental Psychology and Education from the University of Toronto and a Master of Arts in Counselling Psychology from Yorkville University.</p>
+        <p>Her areas of interest include mental health, emotional wellness, sleep, stress management, and behavioural health. She has additional training in couples therapy, addictions, and cognitive behavioural therapy (CBT).</p>
+        <p>Mayra brings extensive experience in research, education, and community service, including mental health support for frontline workers and sleep education initiatives. At Eunoia Praxis/FTC, she combines her international medical training and Canadian psychotherapy education to provide compassionate, individualized, and evidence-informed care within her scope as a Registered Psychotherapist in Ontario.</p>
+      </div>
+    </article>
+    <article class="team-profile">
+      <header>
+        <h2>Ramona Astrid Bernardi, CNP, RMT, RYT 200</h2>
+        <p class="team-role">Certified Nutritional Practitioner<br>Registered Massage Therapist<br>Integrative Wellness Educator</p>
+      </header>
+      <div class="team-bio">
+        <p>Ramona Astrid Bernardi is a multidisciplinary health and wellness practitioner, educator, and founder of Awakening Radiance, bringing over two decades of education and experience in holistic nutrition, therapeutic bodywork, and integrative wellness.</p>
+        <p>An honours graduate of the Institute of Holistic Nutrition, Ramona is a Certified Nutritional Practitioner and Registered Massage Therapist with over 16 years of massage therapy experience. Her additional training includes yoga, meditation, mindfulness, breathwork, and somatic practices.</p>
+        <p>Passionate about women's midlife health, Ramona combines professional knowledge and lived experience to support women navigating perimenopause and menopause. Her areas of focus include metabolic health, nutrition, body composition, sustainable eating habits, and evidence-informed supplementation. Her approach emphasizes personalized wellness education and practical strategies that support vitality, resilience, and long-term well-being.</p>
+      </div>
+    </article>
+  </div>
+</main>
+<footer class="epx-footer">
+  <div class="epx-footer-inner">
+    <div class="epx-footer-brand">
+      <h3>Eunoia Praxis/FTC</h3>
+      <p>Accessible mental health &amp; functional care across<br>Ontario&nbsp;&amp;&nbsp;Alberta.</p>
+      <p class="epx-footer-address">6200 Dixie Rd Ste 225, Mississauga, ON L5T 2E1</p>
+      <div class="epx-footer-copy">© 2025 Eunoia Praxis/FTC. All rights reserved.</div>
+    </div>
+    <nav class="epx-footer-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="assessments.html">Assessments</a>
+      <a href="treatment.html">Treatment</a>
+      <a href="sleep-health.html">Sleep Health</a>
+      <a href="therapy-room.html">Room Rental</a>
+      <a href="team.html" aria-current="page">Our Team</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy &amp; Confidentiality</a>
+    </nav>
+  </div>
+</footer>
+<style>
+.epx-footer{background:#fff;border-top:1px solid #e8ece4;padding:48px 24px;font-family:'Inter',-apple-system,sans-serif;}
+.epx-footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap;}
+.epx-footer-brand h3{font-family:'DM Serif Display',Georgia,serif;font-size:18px;font-weight:400;color:#181d26;margin-bottom:8px;}
+.epx-footer-brand p{font-size:12px;line-height:1.7;color:#5f6b5a;max-width:340px;}
+.epx-footer-copy{font-size:11px;color:#8a9382;margin-top:10px;}
+.epx-footer-links{display:flex;flex-wrap:wrap;gap:22px;}
+.epx-footer-links a{color:#5f6b5a;text-decoration:none;font-size:12px;transition:color .25s ease;}
+.epx-footer-links a:hover{color:#181d26;}
+@media(max-width:768px){.epx-footer-inner{flex-direction:column;gap:20px;}.epx-footer{padding:36px 18px;}}
+</style>
+
+
+<script>
+const menuButton = document.getElementById('mobileBtn');
+const menu = document.getElementById('mobileMenu');
+function setMenu(open) {
+  menuButton.classList.toggle('active', open);
+  menu.classList.toggle('active', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('active')));
+menu.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('active')) {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+matchMedia('(max-width: 1024px)').addEventListener('change', event => {
+  if (!event.matches) setMenu(false);
+});
+</script>
+</body>
+</html>
