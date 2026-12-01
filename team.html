@@ -177,18 +177,42 @@ NAVBAR (canonical)
 .ep-mobile-menu:not(.active) { visibility: hidden; }
 .ep-mobile-menu { overflow-y: auto; padding: 90px 16px 24px; gap: 16px; justify-content: safe center; }
 .ep-nav-links [aria-current="page"]::after { width: 100%; }
-.team-intro { background: var(--bg-soft); border-bottom: 1px solid var(--line); padding: 128px 0 52px; }
-.team-inner { width: min(100% - 48px, 70rem); margin-inline: auto; }
-.team-intro h1 { font: 400 clamp(2.75rem, 6vw, 4.75rem)/1.08 var(--font-serif); color: var(--ink); }
-.team-intro p { margin-top: 12px; color: var(--muted); }
-.team-list { padding-block: 16px 52px; }
-.team-profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(20px, 5vw, 64px); padding-block: 36px; border-bottom: 1px solid var(--line); }
-.team-profile h2 { font: 400 clamp(1.55rem, 3vw, 2.2rem)/1.15 var(--font-serif); color: var(--ink); }
-.team-role { margin-top: 10px; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
-.team-bio { max-width: 70ch; font-size: 1rem; line-height: 1.75; }
-.team-bio p + p { margin-top: 12px; }
+.team-intro {
+  background: #294234;
+  border-bottom: 4px solid #b99258;
+  padding: clamp(112px, 12vw, 164px) 0 clamp(42px, 7vw, 76px);
+}
+.team-inner { width: min(calc(100% - 48px), 68rem); margin-inline: auto; }
+.team-intro h1 { font: 400 clamp(2.75rem, 7vw, 5rem)/1.02 var(--font-serif); color: #fffdf7; }
+.team-intro p { margin-top: 14px; color: #dce8d5; font-size: 1rem; }
+.team-list { padding-block: 8px 56px; }
+.team-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(24px, 5vw, 64px);
+  padding-block: clamp(32px, 5vw, 52px);
+  border-bottom: 1px solid var(--line);
+}
+.team-monogram {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 14px;
+  border: 1px solid #d9e2d3;
+  border-radius: 4px;
+  background: #edf2e9;
+  color: #294234;
+  font: 400 1.125rem var(--font-serif);
+}
+.team-profile h2 { font: 400 clamp(1.6rem, 3vw, 2.2rem)/1.12 var(--font-serif); color: var(--ink); }
+.team-role { margin-top: 10px; color: #4f654d; font-size: .9375rem; font-weight: 500; line-height: 1.55; }
+.team-bio { max-width: 67ch; font-size: 1rem; line-height: 1.78; }
+.team-bio p + p { margin-top: 14px; }
 @media (max-width: 700px) {
-  .team-profile { grid-template-columns: 1fr; padding-block: 28px; }
+  .team-inner { width: calc(100% - 40px); }
+  .team-list { padding-bottom: 32px; }
+  .team-profile { grid-template-columns: 1fr; gap: 16px; }
 }
 </style>
 </head>
@@ -238,6 +262,7 @@ NAVBAR (canonical)
   <div class="team-inner team-list">
     <article class="team-profile">
       <header>
+        <span class="team-monogram" aria-hidden="true">KC</span>
         <h2>Kathy Cuzzopoli</h2>
         <p class="team-role">Leadership<br>Business Operations</p>
       </header>
@@ -247,6 +272,7 @@ NAVBAR (canonical)
     </article>
     <article class="team-profile">
       <header>
+        <span class="team-monogram" aria-hidden="true">AR</span>
         <h2>Ayla Rodrigues</h2>
         <p class="team-role">Leadership Team<br>Business Operations</p>
       </header>
@@ -257,6 +283,7 @@ NAVBAR (canonical)
     </article>
     <article class="team-profile">
       <header>
+        <span class="team-monogram" aria-hidden="true">SR</span>
         <h2>Sam Russell</h2>
         <p class="team-role">Business Development Associate<br>Intake Coordinator</p>
       </header>
@@ -268,6 +295,7 @@ NAVBAR (canonical)
     </article>
     <article class="team-profile">
       <header>
+        <span class="team-monogram" aria-hidden="true">SK</span>
         <h2>Sher Bano Khan</h2>
         <p class="team-role">Business Development Associate<br>Marketing Lead</p>
       </header>
@@ -279,6 +307,7 @@ NAVBAR (canonical)
     </article>
     <article class="team-profile">
       <header>
+        <span class="team-monogram" aria-hidden="true">ML</span>
         <h2>Mayra Carlos Lazo, M.D., RP, M.Ed., MACP</h2>
         <p class="team-role">Registered Psychotherapist<br>Internationally Trained Psychiatrist and Sleep Medicine Specialist</p>
       </header>
@@ -290,6 +319,7 @@ NAVBAR (canonical)
     </article>
     <article class="team-profile">
       <header>
+        <span class="team-monogram" aria-hidden="true">RB</span>
         <h2>Ramona Astrid Bernardi, CNP, RMT, RYT 200</h2>
         <p class="team-role">Certified Nutritional Practitioner<br>Registered Massage Therapist<br>Integrative Wellness Educator</p>
       </header>
