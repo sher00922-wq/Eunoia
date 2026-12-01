@@ -178,32 +178,19 @@ NAVBAR (canonical)
 .ep-mobile-menu { overflow-y: auto; padding: 90px 16px 24px; gap: 16px; justify-content: safe center; }
 .ep-nav-links [aria-current="page"]::after { width: 100%; }
 .team-intro {
-  background: #294234;
-  border-bottom: 4px solid #b99258;
-  padding: clamp(112px, 12vw, 164px) 0 clamp(42px, 7vw, 76px);
+  background: #f7f8f4;
+  border-bottom: 1px solid var(--line);
+  padding: clamp(104px, 12vw, 144px) 0 clamp(32px, 5vw, 54px);
 }
-.team-inner { width: min(calc(100% - 48px), 68rem); margin-inline: auto; }
-.team-intro h1 { font: 400 clamp(2.75rem, 7vw, 5rem)/1.02 var(--font-serif); color: #fffdf7; }
-.team-intro p { margin-top: 14px; color: #dce8d5; font-size: 1rem; }
-.team-list { padding-block: 8px 56px; }
+.team-inner { width: min(calc(100% - 48px), 66rem); margin-inline: auto; }
+.team-intro h1 { font: 400 clamp(2.5rem, 5vw, 4rem)/1.08 var(--font-serif); color: var(--ink); }
+.team-list { padding-bottom: 48px; }
 .team-profile {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: clamp(24px, 5vw, 64px);
-  padding-block: clamp(32px, 5vw, 52px);
+  padding-block: clamp(28px, 4vw, 42px);
   border-bottom: 1px solid var(--line);
-}
-.team-monogram {
-  display: inline-grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin-bottom: 14px;
-  border: 1px solid #d9e2d3;
-  border-radius: 4px;
-  background: #edf2e9;
-  color: #294234;
-  font: 400 1.125rem var(--font-serif);
 }
 .team-profile h2 { font: 400 clamp(1.6rem, 3vw, 2.2rem)/1.12 var(--font-serif); color: var(--ink); }
 .team-role { margin-top: 10px; color: #4f654d; font-size: .9375rem; font-weight: 500; line-height: 1.55; }
@@ -256,77 +243,66 @@ NAVBAR (canonical)
   <section class="team-intro">
     <div class="team-inner">
       <h1>Our Team</h1>
-      <p>Eunoia Praxis/FTC</p>
     </div>
   </section>
   <div class="team-inner team-list">
     <article class="team-profile">
       <header>
-        <span class="team-monogram" aria-hidden="true">KC</span>
         <h2>Kathy Cuzzopoli</h2>
         <p class="team-role">Leadership<br>Business Operations</p>
       </header>
       <div class="team-bio">
-        <p>Kathy Cuzzopoli leads Eunoia Praxis/FTC, supporting the organization’s strategic direction, business operations, and growth. Her role focuses on aligning organizational priorities, strengthening partnerships, and supporting the delivery of independent medical assessments and multidisciplinary rehabilitation services.</p>
+        <p>Kathy leads Eunoia Praxis/FTC. She oversees business operations and helps set the organization’s direction, develop partnerships, and support the delivery of independent medical assessments and multidisciplinary rehabilitation.</p>
       </div>
     </article>
     <article class="team-profile">
       <header>
-        <span class="team-monogram" aria-hidden="true">AR</span>
         <h2>Ayla Rodrigues</h2>
         <p class="team-role">Leadership Team<br>Business Operations</p>
       </header>
       <div class="team-bio">
-        <p>Ayla is a valued member of the leadership team at Eunoia Praxis/FTC, bringing over 20 years of experience in the Independent Medical Examination (IME) industry. She offers extensive expertise in business operations, strategic planning, and the Canadian regulatory landscape.</p>
-        <p>Throughout her career, Ayla has led workforce optimization initiatives, organizational process improvements, technology implementations, and accreditation programs. She is committed to operational excellence, mentoring high-performing teams, and fostering collaboration, accountability, and continuous improvement.</p>
+        <p>Ayla has more than 20 years of experience in independent medical examinations. Her work covers business operations, strategic planning, and Canadian regulatory requirements. She has led workforce planning, process improvements, technology rollouts, and accreditation programs, and has mentored teams.</p>
       </div>
     </article>
     <article class="team-profile">
       <header>
-        <span class="team-monogram" aria-hidden="true">SR</span>
         <h2>Sam Russell</h2>
         <p class="team-role">Business Development Associate<br>Intake Coordinator</p>
       </header>
       <div class="team-bio">
-        <p>Samantha brings over five years of experience in the Independent Medical Examination (IME) industry, with expertise in intake coordination, healthcare administration, and client relationship management. Her strong understanding of IME processes and referral coordination helps ensure efficient service delivery and a positive experience for clients and referral partners.</p>
-        <p>At Eunoia Praxis/FTC, Samantha plays a key role in overseeing business development, strengthening strategic partnerships, and supporting organizational growth. Known for her personable approach, attention to detail, and commitment to service excellence, she is passionate about building meaningful professional relationships and delivering solutions tailored to client needs.</p>
-        <p>As a key point of contact for law firms and legal professionals, Samantha welcomes inquiries regarding independent medical assessments, referral processes, and partnership opportunities. She is dedicated to understanding each firm's unique needs and exploring how Eunoia Praxis/FTC can best support their teams and clients.</p>
+        <p>Sam has more than five years of experience in independent medical examinations, including intake coordination, healthcare administration, and client relations. She works on business development and partnerships at Eunoia Praxis/FTC.</p>
+        <p>She is a point of contact for law firms and legal professionals with questions about assessments, referrals, and partnerships.</p>
       </div>
     </article>
     <article class="team-profile">
       <header>
-        <span class="team-monogram" aria-hidden="true">SK</span>
         <h2>Sher Bano Khan</h2>
         <p class="team-role">Business Development Associate<br>Marketing Lead</p>
       </header>
       <div class="team-bio">
-        <p>Sher brings a multidisciplinary background in healthcare, research, strategic communications, and marketing. At Eunoia Praxis/FTC, she has supported marketing and communications initiatives, including brand development, digital marketing, content strategy, and strengthening the organization's market presence.</p>
-        <p>Having recently transitioned into her role as Business Development Associate, Sher supports strategic planning, business growth, stakeholder engagement, and partnership development. She works to identify new business opportunities, strengthen professional relationships, and expand the organization's network of clients and referral partners.</p>
-        <p>Combining her healthcare knowledge with her experience in research, marketing, and strategic planning, Sher is passionate about driving organizational growth, fostering meaningful partnerships, and increasing awareness of independent medical assessment and multidisciplinary rehabilitation services.</p>
+        <p>Sher’s background is in healthcare, research, communications, and marketing. Her work at Eunoia Praxis/FTC includes brand development, digital marketing, and content planning.</p>
+        <p>She also supports business planning and develops relationships with clients and referral partners for independent medical assessments and multidisciplinary rehabilitation.</p>
       </div>
     </article>
     <article class="team-profile">
       <header>
-        <span class="team-monogram" aria-hidden="true">ML</span>
         <h2>Mayra Carlos Lazo, M.D., RP, M.Ed., MACP</h2>
         <p class="team-role">Registered Psychotherapist<br>Internationally Trained Psychiatrist and Sleep Medicine Specialist</p>
       </header>
       <div class="team-bio">
-        <p>Mayra Carlos Lazo is an internationally trained psychiatrist, Registered Psychotherapist, and sleep medicine specialist with extensive clinical, academic, and research experience. She completed her medical and psychiatry degrees at the National Autonomous University of Mexico, followed by fellowship training in Sleep Disorders. She is board-certified in Psychiatry and Sleep Medicine in Mexico and holds a Master of Education in Developmental Psychology and Education from the University of Toronto and a Master of Arts in Counselling Psychology from Yorkville University.</p>
-        <p>Her areas of interest include mental health, emotional wellness, sleep, stress management, and behavioural health. She has additional training in couples therapy, addictions, and cognitive behavioural therapy (CBT).</p>
-        <p>Mayra brings extensive experience in research, education, and community service, including mental health support for frontline workers and sleep education initiatives. At Eunoia Praxis/FTC, she combines her international medical training and Canadian psychotherapy education to provide compassionate, individualized, and evidence-informed care within her scope as a Registered Psychotherapist in Ontario.</p>
+        <p>Mayra practises in Ontario as a Registered Psychotherapist. She completed medical and psychiatry training at the National Autonomous University of Mexico and a fellowship in sleep disorders. She is board-certified in psychiatry and sleep medicine in Mexico.</p>
+        <p>She holds an M.Ed. in Developmental Psychology and Education from the University of Toronto and an M.A. in Counselling Psychology from Yorkville University. She has additional training in couples therapy, addictions, and cognitive behavioural therapy.</p>
+        <p>Her interests include mental health, sleep, stress management, and behavioural health. Her work in research, education, and community service has included sleep education and mental health support for frontline workers.</p>
       </div>
     </article>
     <article class="team-profile">
       <header>
-        <span class="team-monogram" aria-hidden="true">RB</span>
         <h2>Ramona Astrid Bernardi, CNP, RMT, RYT 200</h2>
         <p class="team-role">Certified Nutritional Practitioner<br>Registered Massage Therapist<br>Integrative Wellness Educator</p>
       </header>
       <div class="team-bio">
-        <p>Ramona Astrid Bernardi is a multidisciplinary health and wellness practitioner, educator, and founder of Awakening Radiance, bringing over two decades of education and experience in holistic nutrition, therapeutic bodywork, and integrative wellness.</p>
-        <p>An honours graduate of the Institute of Holistic Nutrition, Ramona is a Certified Nutritional Practitioner and Registered Massage Therapist with over 16 years of massage therapy experience. Her additional training includes yoga, meditation, mindfulness, breathwork, and somatic practices.</p>
-        <p>Passionate about women's midlife health, Ramona combines professional knowledge and lived experience to support women navigating perimenopause and menopause. Her areas of focus include metabolic health, nutrition, body composition, sustainable eating habits, and evidence-informed supplementation. Her approach emphasizes personalized wellness education and practical strategies that support vitality, resilience, and long-term well-being.</p>
+        <p>Ramona founded Awakening Radiance and has more than 20 years of education and experience in holistic nutrition, therapeutic bodywork, and wellness. An honours graduate of the Institute of Holistic Nutrition, she is a Certified Nutritional Practitioner and Registered Massage Therapist with more than 16 years of massage therapy experience.</p>
+        <p>Her additional training includes yoga, meditation, mindfulness, breathwork, and somatic practices. She works with women navigating perimenopause and menopause, with a focus on metabolic health, nutrition, body composition, eating habits, and supplementation.</p>
       </div>
     </article>
   </div>
