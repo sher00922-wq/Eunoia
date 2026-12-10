@@ -185,6 +185,10 @@ NAVBAR (canonical)
 .team-inner { width: min(calc(100% - 48px), 66rem); margin-inline: auto; }
 .team-intro h1 { font: 400 clamp(2.5rem, 5vw, 4rem)/1.08 var(--font-serif); color: var(--ink); }
 .team-list { padding-bottom: 48px; }
+.team-founder { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.team-founder h2 { font: 400 clamp(1.25rem, 2.1vw, 1.6rem)/1.25 var(--font-serif); color: var(--ink); }
+.team-founder p { margin-top: 6px; color: #4f654d; font-size: .9375rem; }
+.team-founder a { color: #415740; text-underline-offset: .2em; }
 .team-profile {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -246,6 +250,13 @@ NAVBAR (canonical)
     </div>
   </section>
   <div class="team-inner team-list">
+    <aside class="team-founder" aria-labelledby="team-founder-name">
+      <div>
+        <h2 id="team-founder-name">Kathy Cuzzupoli</h2>
+        <p>Founder, Eunoia Praxis</p>
+      </div>
+      <a href="kathy-cuzzupoli.html" aria-label="Read Kathy Cuzzupoli’s bio">Read full bio</a>
+    </aside>
     <article class="team-profile">
       <header>
         <h2>Ayla Rodrigues</h2>
