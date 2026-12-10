@@ -203,15 +203,14 @@ NAVBAR (canonical)
 .team-group { padding: 0; }
 .team-group + .team-group { margin-top: 42px; }
 .team-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; margin-top: 14px; }
-.team-card { border: 1px solid #dce6d7; border-radius: 18px; background: #f3f7f0; }
-.team-card summary, .team-founder-link {
+.team-card { scroll-margin-top: 84px; border: 1px solid #dce6d7; border-radius: 18px; background: #f3f7f0; }
+.team-card summary {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
   padding: 24px 16px; min-height: 168px; text-align: center; color: var(--ink); cursor: pointer;
 }
 .team-card summary { list-style: none; }
 .team-card summary::-webkit-details-marker { display: none; }
-.team-founder-link { text-decoration: none; }
-.team-card summary:focus-visible, .team-founder-link:focus-visible { outline: 2px solid #496b49; outline-offset: 4px; border-radius: 18px; }
+.team-card summary:focus-visible { outline: 2px solid #496b49; outline-offset: 4px; border-radius: 18px; }
 .team-card-name { font: 400 clamp(1.25rem, 2vw, 1.55rem)/1.2 var(--font-serif); }
 .team-role { color: #4c644a; font-size: .9375rem; line-height: 1.5; }
 .team-card-action { color: #294e33; font-size: .875rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; margin-top: 5px; }
@@ -273,13 +272,17 @@ NAVBAR (canonical)
     <section class="team-group" aria-labelledby="leadership">
       <h2 id="leadership">Leadership</h2>
       <div class="team-cards">
-        <div class="team-card">
-          <a class="team-founder-link" href="kathy-cuzzupoli.html">
+        <details class="team-card" id="kathy-cuzzupoli">
+          <summary>
             <span class="team-card-name">Kathy Cuzzupoli</span>
             <span class="team-role">Founder, Eunoia Praxis</span>
-            <span class="team-card-action">Read full bio</span>
-          </a>
-        </div>
+            <span class="team-card-action"><span class="team-show-action">Read bio</span><span class="team-hide-action">Close bio</span></span>
+          </summary>
+          <div class="team-bio">
+            <p>Kathy Cuzzupoli has more than thirty years of experience in Ontario healthcare and holds a bachelor's degree in business from Toronto Metropolitan University. She owned and managed several Independent Health Facilities, where she handled compliance, quality standards, staffing and finances in a regulated setting. She then founded Eunoia Praxis. Her clinical-operations background and business training give her a clear sense of what employers and legal professionals need. Over the decades she has also built relationships with clinicians, assessors and referral partners.</p>
+            <p>Kathy believes the best outcomes come from collaboration. Her recent partnership with Functional Treatment Centre reflects that belief and her drive to keep growing. It brings together two organizations that share a commitment to coordinated, interdisciplinary care and to helping people get back to work and stay well. Throughout her career, Kathy has kept her focus on independence, integrity and excellent service to the people and organizations she works with.</p>
+          </div>
+        </details>
         <details class="team-card">
           <summary>
             <span class="team-card-name">Ayla Rodrigues</span>
@@ -384,6 +387,13 @@ NAVBAR (canonical)
 
 
 <script>
+const founderBio = document.getElementById('kathy-cuzzupoli');
+function openLinkedBio() {
+  if (window.location.hash === '#kathy-cuzzupoli') founderBio.open = true;
+}
+openLinkedBio();
+window.addEventListener('hashchange', openLinkedBio);
+
 const menuButton = document.getElementById('mobileBtn');
 const menu = document.getElementById('mobileMenu');
 function setMenu(open) {
