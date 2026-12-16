@@ -237,7 +237,7 @@ NAVBAR (canonical)
   row-gap: 5px;
   align-content: center;
   padding: 16px;
-  min-height: 155px;
+  min-height: 11.5rem;
   list-style: none;
   color: var(--ink);
   cursor: pointer;
@@ -278,14 +278,13 @@ NAVBAR (canonical)
   line-height: 1.65;
 }
 .team-bio p + p { margin-top: 12px; }
-@media (min-width: 1100px) {
-  #clinical-and-wellness + .team-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #clinical-and-wellness + .team-cards summary { min-height: 183px; }
-}
-@media (max-width: 680px) {
+@media (max-width: 760px) {
   .team-inner, .team-groups { width: calc(100% - 32px); }
   .team-cards { grid-template-columns: 1fr; }
-  .team-card summary { padding: 12px; column-gap: 12px; min-height: 126px; }
+  .team-card summary { padding: 12px; column-gap: 12px; min-height: 10rem; }
+}
+@media (max-width: 380px) {
+  .team-card summary { min-height: 11.75rem; }
 }
 </style>
 </head>
