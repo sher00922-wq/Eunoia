@@ -177,57 +177,115 @@ NAVBAR (canonical)
 .ep-mobile-menu:not(.active) { visibility: hidden; }
 .ep-mobile-menu { overflow-y: auto; padding: 90px 16px 24px; gap: 16px; justify-content: safe center; }
 .ep-nav-links [aria-current="page"]::after { width: 100%; }
-.team-inner { width: min(calc(100% - 48px), 68rem); margin-inline: auto; }
-.team-intro { padding: clamp(112px, 12vw, 156px) 0 0; }
-.team-intro h1 {
-  margin-top: 20px;
-  color: #253c2d;
-  font: 400 clamp(2.65rem, 6.5vw, 5.35rem)/1.02 var(--font-serif);
-  letter-spacing: -.035em;
+.team-inner, .team-groups {
+  width: min(calc(100% - 48px), 72rem);
+  margin-inline: auto;
 }
-.team-intro h1 em { color: #52734f; font-weight: 400; }
-.team-kicker, .team-group h2 {
-  color: #435e46;
+.team-intro {
+  padding: clamp(108px, 11vw, 146px) 0 clamp(32px, 5vw, 54px);
+  background: #f4f6f1;
+  border-bottom: 1px solid #dde4db;
+}
+.team-kicker {
+  color: #42604d;
   font-size: .875rem;
   font-weight: 600;
   letter-spacing: .09em;
   text-transform: uppercase;
 }
-.team-intro h1::after { content: ""; display: block; width: 4.5rem; height: 2px; background: #8ca27e; margin-top: 25px; }
-@media (max-width: 600px) { .team-inner { width: calc(100% - 40px); } }
-.team-intro .team-lead {
-  max-width: 48rem; margin: 34px 0 0 clamp(0rem, 12vw - 6rem, 10rem);
-  color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.125rem); line-height: 1.65;
+.team-intro h1 {
+  margin-top: 8px;
+  color: #243a2d;
+  font: 400 clamp(2.5rem, 5vw, 4.25rem)/1.08 var(--font-serif);
+  letter-spacing: -.025em;
 }
-.team-groups { width: min(calc(100% - 48px), 56rem); margin: clamp(48px, 8vw, 88px) auto 72px; }
+.team-lead {
+  max-width: 57ch;
+  margin-top: 14px;
+  color: #43544a;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+.team-groups { padding-block: clamp(32px, 5vw, 58px) clamp(48px, 7vw, 80px); }
 .team-group { padding: 0; }
-.team-group + .team-group { margin-top: 42px; }
-.team-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; margin-top: 14px; }
-.team-card { scroll-margin-top: 84px; border: 1px solid #dce6d7; border-radius: 18px; background: #f3f7f0; }
+.team-group + .team-group { margin-top: clamp(30px, 5vw, 52px); }
+.team-group h2 {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dde4db;
+  color: #243a2d;
+  font: 400 clamp(1.4rem, 2.6vw, 1.85rem)/1.2 var(--font-serif);
+}
+.team-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+  margin-top: 14px;
+}
+.team-card {
+  scroll-margin-top: 84px;
+  border: 1px solid #dce4da;
+  border-radius: 10px;
+  background: #fff;
+}
+.team-card[open] { border-color: #93a690; }
 .team-card summary {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
-  padding: 24px 16px; min-height: 168px; text-align: center; color: var(--ink); cursor: pointer;
+  display: grid;
+  grid-template-columns: clamp(76px, 9vw, 108px) minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  column-gap: 16px;
+  row-gap: 5px;
+  align-content: center;
+  padding: 16px;
+  min-height: 155px;
+  list-style: none;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 9px;
 }
-.team-card summary { list-style: none; }
 .team-card summary::-webkit-details-marker { display: none; }
-.team-card summary:focus-visible { outline: 2px solid #496b49; outline-offset: 4px; border-radius: 18px; }
+.team-card summary:hover, .team-card[open] summary { background: #f4f6f1; }
+.team-card summary:focus-visible { outline: 2px solid #496b49; outline-offset: 3px; }
 .team-portrait {
-  display: block;
-  width: min(100%, 10.5rem);
+  grid-column: 1;
+  grid-row: 1 / 4;
+  align-self: center;
+  width: 100%;
   height: auto;
-  border-radius: 8px;
-  margin-bottom: 7px;
+  border-radius: 6px;
+  display: block;
 }
-.team-card-name { font: 400 clamp(1.25rem, 2vw, 1.55rem)/1.2 var(--font-serif); }
-.team-role { color: #4c644a; font-size: .9375rem; line-height: 1.5; }
-.team-card-action { color: #294e33; font-size: .875rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; margin-top: 5px; }
+.team-card-name, .team-role, .team-card-action { grid-column: 2; }
+.team-card-name { font: 400 clamp(1.125rem, 1.8vw, 1.4rem)/1.2 var(--font-serif); }
+.team-role { color: #45584c; font-size: .9375rem; line-height: 1.45; }
+.team-card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+  color: #294e33;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.team-card-action::before { content: ""; width: 10px; height: 10px; background: linear-gradient(currentColor,currentColor) center / 10px 1px no-repeat, linear-gradient(currentColor,currentColor) center / 1px 10px no-repeat; }
+.team-card[open] .team-card-action::before { background-size: 10px 1px, 0 0; }
 .team-hide-action, .team-card[open] .team-show-action { display: none; }
 .team-card[open] .team-hide-action { display: inline; }
-.team-bio { margin: 0 20px; padding: 18px 0 22px; border-top: 1px solid #dce6d7; font-size: 1rem; line-height: 1.65; }
+.team-bio {
+  padding: 18px;
+  border-top: 1px solid #dce4da;
+  font-size: 1rem;
+  line-height: 1.65;
+}
 .team-bio p + p { margin-top: 12px; }
-@media (max-width: 600px) {
-  .team-groups { width: calc(100% - 40px); margin-bottom: 50px; }
+@media (min-width: 1100px) {
+  #clinical-and-wellness + .team-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #clinical-and-wellness + .team-cards summary { min-height: 183px; }
+}
+@media (max-width: 680px) {
+  .team-inner, .team-groups { width: calc(100% - 32px); }
   .team-cards { grid-template-columns: 1fr; }
+  .team-card summary { padding: 12px; column-gap: 12px; min-height: 126px; }
 }
 </style>
 </head>
@@ -271,7 +329,7 @@ NAVBAR (canonical)
   <header class="team-intro">
     <div class="team-inner">
       <p class="team-kicker">Eunoia Praxis/FTC</p>
-      <h1>Our <em>Team</em></h1>
+      <h1>Our Team</h1>
       <p class="team-lead">Meet the people behind our assessments, rehabilitation services, and referral coordination.</p>
     </div>
   </header>
